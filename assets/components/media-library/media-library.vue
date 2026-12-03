@@ -1,4 +1,5 @@
 <script>
+import DsButton from '@wexample/symfony-design-system/components/button/button.vue';
 import FileExplorer from '@wexample/symfony-design-system/components/file-explorer/file-explorer.vue';
 import ImageCrop from '@wexample/symfony-design-system/components/image-crop/image-crop.vue';
 import { unwrapApiEnvelope } from '@wexample/js-api-entity/Common/ApiEnvelope';
@@ -22,6 +23,7 @@ export default {
   template: '#vue-template-wexample-symfony-media-ds-bundle-components-media-library-media-library',
 
   components: {
+    DsButton,
     FileExplorer,
     ImageCrop
   },
@@ -76,10 +78,6 @@ export default {
   methods: {
     t(key, parameters = {}) {
       return this.trans(`${T}${key}`, parameters);
-    },
-
-    renderIcon(name) {
-      return this.app.getServiceOrFail('icon').icon(name);
     },
 
     // A folder's path is the ids leading to it: its own id is the last one.
